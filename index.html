@@ -26,13 +26,13 @@
             font-family: "Microsoft JhengHei", "Heiti TC", sans-serif;
             background-color: var(--bg-color);
             margin: 0;
-            padding: 20px;
+            padding: 20px 20px 100px 20px; /* 底部留白增加到 100px，避免被懸浮按鈕擋住 */
             color: var(--text-color);
             line-height: 1.6;
         }
 
         .container {
-            max-width: 1000px; /* 加寬一點以容納影片 */
+            max-width: 1000px;
             margin: 0 auto;
         }
 
@@ -148,54 +148,79 @@
             margin: 0;
         }
 
-        /* --- 底部 CTA --- */
+        /* --- Footer (一般資訊) --- */
         footer {
             text-align: center;
             margin-top: 50px;
-            padding: 40px 20px;
+            padding: 30px 20px;
             background-color: var(--card-bg);
             border-radius: 15px;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.03);
+            color: var(--text-secondary);
+            font-size: 0.9em;
         }
 
-        .cta-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            max-width: 400px;
-            margin: 20px auto;
-        }
-
-        .btn {
-            display: block;
+        /* --- 懸浮按鈕區塊 (Sticky Bottom) --- */
+        .sticky-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: white; /*或是透明背景加陰影*/
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
             padding: 15px;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            z-index: 999;
+            box-sizing: border-box;
+        }
+
+        .sticky-btn {
+            flex: 1;
+            max-width: 300px;
+            padding: 12px;
             border-radius: 50px;
             text-decoration: none;
             font-weight: bold;
-            font-size: 1.1em;
-            transition: all 0.3s;
+            font-size: 1em;
             text-align: center;
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
         }
 
         .btn-line {
             background-color: #06c755;
             color: white;
-            box-shadow: 0 4px 10px rgba(6, 199, 85, 0.3);
+            box-shadow: 0 4px 8px rgba(6, 199, 85, 0.3);
         }
-        .btn-line:hover { background-color: #05a546; transform: scale(1.02); }
-
+        
         .btn-review {
-            background-color: white;
+            background-color: #fff;
             color: #333;
-            border: 2px solid #eee;
+            border: 2px solid #f1c40f;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
         }
-        .btn-review:hover { border-color: var(--accent-color); color: var(--accent-color); }
+
+        .sticky-btn:hover { transform: scale(1.05); }
 
         @media (min-width: 768px) {
-            .video-grid { grid-template-columns: 1fr 1fr; } /* 電腦版雙欄 */
+            .video-grid { grid-template-columns: 1fr 1fr; } 
         }
         @media (min-width: 1024px) {
-            .video-grid { grid-template-columns: 1fr 1fr 1fr; } /* 大螢幕三欄 */
+            .video-grid { grid-template-columns: 1fr 1fr 1fr; }
+        }
+        
+        /* 手機版調整懸浮按鈕字體 */
+        @media (max-width: 480px) {
+            .sticky-btn {
+                font-size: 0.9em;
+                padding: 12px 5px;
+            }
         }
     </style>
 </head>
@@ -310,19 +335,19 @@
     <footer>
         <p><strong>宏國地政 × 易丞地政</strong><br>
         感謝您的信任，期待未來能繼續為您服務！</p>
-        <p style="font-size:0.9em; color:#888; margin-bottom:20px;">📞 06-2582589 ｜ 📮 台南市北區文賢路1080巷11號</p>
-
-        <div class="cta-buttons">
-            <a href="https://line.me/ti/g2/aVklWxyLP1RtfstQsslGQOlP4KViuFI7PPucdQ?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" class="btn btn-line">
-                💬 加入宏國地政研究院 (VIP社群)
-            </a>
-            
-            <a href="https://g.page/r/CcUysPsgjeseEAI/review" target="_blank" class="btn btn-review">
-                🌟 給予我們五星好評
-            </a>
-        </div>
+        <p style="font-size:0.9em; color:#888;">📞 06-2582589 ｜ 📮 台南市北區文賢路1080巷11號</p>
     </footer>
 
+</div>
+
+<div class="sticky-footer">
+    <a href="https://line.me/ti/g2/aVklWxyLP1RtfstQsslGQOlP4KViuFI7PPucdQ?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" class="sticky-btn btn-line">
+        💬 加入VIP社群
+    </a>
+    
+    <a href="https://g.page/r/CcUysPsgjeseEAI/review" target="_blank" class="sticky-btn btn-review">
+        🌟 給予五星好評
+    </a>
 </div>
 
 </body>
