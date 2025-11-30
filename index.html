@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>房產知識影音庫 - 宏國地政｜易丞地政</title>
+    <meta name="description" content="宏國地政｜易丞地政精心製作的房產知識影片，涵蓋貸款、稅務、繼承與市場趨勢，助您做出最正確的決策。">
+    
+    <style>
+        :root {
+            --primary-color: #1a5f7a;   /* 品牌深藍 */
+            --accent-color: #d4a017;    /* 品牌金 */
+            --bg-color: #f4f7f6;        /* 淺灰背景 */
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --text-secondary: #666666;
+            
+            /* 標籤顏色 */
+            --tag-loan: #2196f3;        /* 藍色：貸款 */
+            --tag-tax: #f44336;         /* 紅色：稅務 */
+            --tag-policy: #4caf50;      /* 綠色：政策 */
+            --tag-trend: #ff9800;       /* 橘色：趨勢 */
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "Heiti TC", sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px; /* 加寬一點以容納影片 */
+            margin: 0 auto;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            margin-bottom: 30px;
+            border-top: 6px solid var(--accent-color);
+        }
+
+        .logo-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo-img {
+            max-height: 75px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin: 10px 0;
+            font-size: 1.8em;
+        }
+
+        .intro-text {
+            color: var(--text-secondary);
+            font-size: 1.1em;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- 影片網格區塊 --- */
+        .video-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .video-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 ratio */
+            height: 0;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%; border: 0;
+        }
+
+        .card-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 標籤樣式 */
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            color: white;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            align-self: flex-start;
+        }
+        .tag-loan { background-color: var(--tag-loan); }
+        .tag-tax { background-color: var(--tag-tax); }
+        .tag-policy { background-color: var(--tag-policy); }
+        .tag-trend { background-color: var(--tag-trend); }
+
+        .video-title {
+            font-size: 1.25em;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 0 0 10px 0;
+            line-height: 1.4;
+        }
+
+        .video-desc {
+            font-size: 0.95em;
+            color: #666;
+            margin: 0;
+        }
+
+        /* --- 底部 CTA --- */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 40px 20px;
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.03);
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 400px;
+            margin: 20px auto;
+        }
+
+        .btn {
+            display: block;
+            padding: 15px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .btn-line {
+            background-color: #06c755;
+            color: white;
+            box-shadow: 0 4px 10px rgba(6, 199, 85, 0.3);
+        }
+        .btn-line:hover { background-color: #05a546; transform: scale(1.02); }
+
+        .btn-review {
+            background-color: white;
+            color: #333;
+            border: 2px solid #eee;
+        }
+        .btn-review:hover { border-color: var(--accent-color); color: var(--accent-color); }
+
+        @media (min-width: 768px) {
+            .video-grid { grid-template-columns: 1fr 1fr; } /* 電腦版雙欄 */
+        }
+        @media (min-width: 1024px) {
+            .video-grid { grid-template-columns: 1fr 1fr 1fr; } /* 大螢幕三欄 */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <header>
+        <div class="logo-wrapper">
+            <img src="宏國地政封面.jpg" alt="宏國地政 Logo" class="logo-img">
+            <img src="易丞logo-01.jpg" alt="易丞地政 Logo" class="logo-img">
+        </div>
+        <h1>🎥 房產知識影音庫</h1>
+        <p class="intro-text">
+            您好 👋 感謝您選擇我們服務！<br>
+            我們特別整理了這一系列影片，從貸款、稅務到市場趨勢，<br>希望能幫助您在不動產的路上走得更穩、更順。
+        </p>
+    </header>
+
+    <div class="video-grid">
+
+        <article class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/uyVrOQXURuA" allowfullscreen></iframe>
+            </div>
+            <div class="card-content">
+                <span class="tag tag-loan">💰 貸款觀念</span>
+                <h3 class="video-title">高薪不等於高信用？銀行看的是這個！</h3>
+                <p class="video-desc">月薪20萬也可能貸不到？了解「收支比」，掌握銀行核貸的關鍵秘密。</p>
+            </div>
+        </article>
+
+        <article class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/MIlC3nmtmrc" allowfullscreen></iframe>
+            </div>
+            <div class="card-content">
+                <span class="tag tag-loan">💰 額度試算</span>
+                <h3 class="video-title">你真的能貸到8成嗎？買房前先算清楚</h3>
+                <p class="video-desc">別讓夢想家變法拍屋！教您如何自我評估真實的負擔能力。</p>
+            </div>
+        </article>
+
+        <article class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/41VxTgUsk_E" allowfullscreen></iframe>
+            </div>
+            <div class="card-content">
+                <span class="tag tag-policy">🌲 新青安</span>
+                <h3 class="video-title">首購跟新青安，該如何選擇？</h3>
+                <p class="video-desc">大家都推新青安，但真的適合你嗎？分析兩者差異與限制。</p>
+            </div>
+        </article>
+
+        <article class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/3tcLcY8YpHA" allowfullscreen></iframe>
+            </div>
+            <div class="card-content">
+                <span class="tag tag-policy">🏠 繼承解惑</span>
+                <h3 class="video-title">繼承了長輩房子，新青安資格還在嗎？</h3>
+                <p class="video-desc">許多人的誤區！只要注意「持分面積」，你的優惠資格可能還在。</p>
+            </div>
+        </article>
+
+        <article class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/1X-3-p50Qt8" allowfullscreen></iframe>
+            </div>
+            <div class="card-content">
+                <span class="tag tag-tax">🧾 稅務攻略</span>
+                <h3 class="video-title">持有及移轉不動產，要繳哪些稅？</h3>
+                <p class="video-desc">從買、持有到賣，一次搞懂政府收的各種稅金。</p>
+            </div>
+        </article>
+
+        <article class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/jL6OQuMa9-c" allowfullscreen></iframe>
+            </div>
+            <div class="card-content">
+                <span class="tag tag-tax">💸 房地合一</span>
+                <h3 class="video-title">出租房賣掉要課 45%？稅務迷思破解</h3>
+                <p class="video-desc">稅率看的是持有時間而非用途！教你如何正確節稅。</p>
+            </div>
+        </article>
+
+        <article class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/ykHkXm9XWQM" allowfullscreen></iframe>
+            </div>
+            <div class="card-content">
+                <span class="tag tag-trend">📉 市場趨勢</span>
+                <h3 class="video-title">信用管制後，房貸怎麼貸？</h3>
+                <p class="video-desc">實務 vs 政策一次說清楚，掌握最新銀行放款動態。</p>
+            </div>
+        </article>
+
+        <article class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/YBqerjUN7-Q" allowfullscreen></iframe>
+            </div>
+            <div class="card-content">
+                <span class="tag tag-trend">🔄 買賣風險</span>
+                <h3 class="video-title">買房不到一年想轉手？銀行規則必看</h3>
+                <p class="video-desc">短期買賣風險高，注意鑑價限制與重稅陷阱。</p>
+            </div>
+        </article>
+
+    </div>
+
+    <footer>
+        <p><strong>宏國地政 × 易丞地政</strong><br>
+        感謝您的信任，期待未來能繼續為您服務！</p>
+        <p style="font-size:0.9em; color:#888; margin-bottom:20px;">📞 06-2582589 ｜ 📮 台南市北區文賢路1080巷11號</p>
+
+        <div class="cta-buttons">
+            <a href="https://line.me/ti/g2/aVklWxyLP1RtfstQsslGQOlP4KViuFI7PPucdQ?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" class="btn btn-line">
+                💬 加入宏國地政研究院 (VIP社群)
+            </a>
+            
+            <a href="https://g.page/r/CcUysPsgjeseEAI/review" target="_blank" class="btn btn-review">
+                🌟 給予我們五星好評
+            </a>
+        </div>
+    </footer>
+
+</div>
+
+</body>
+</html>
