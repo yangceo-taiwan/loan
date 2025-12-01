@@ -16,17 +16,22 @@
             --text-secondary: #666666;
             
             /* 標籤顏色 */
-            --tag-loan: #2196f3;        /* 藍色：貸款 */
-            --tag-tax: #f44336;         /* 紅色：稅務 */
-            --tag-policy: #4caf50;      /* 綠色：政策 */
-            --tag-trend: #ff9800;       /* 橘色：趨勢 */
+            --tag-loan: #2196f3;
+            --tag-tax: #f44336;
+            --tag-policy: #4caf50;
+            --tag-trend: #ff9800;
+            
+            /* 懸浮按鈕顏色 */
+            --btn-yt: #FF0000;          /* YouTube 紅 */
+            --btn-line: #06c755;
+            --btn-review: #f1c40f;
         }
 
         body {
             font-family: "Microsoft JhengHei", "Heiti TC", sans-serif;
             background-color: var(--bg-color);
             margin: 0;
-            padding: 20px 20px 100px 20px; /* 底部留白增加到 100px，避免被懸浮按鈕擋住 */
+            padding: 20px 20px 120px 20px; /* 底部留白增加，避免被懸浮按鈕擋住 */
             color: var(--text-color);
             line-height: 1.6;
         }
@@ -36,10 +41,10 @@
             margin: 0 auto;
         }
 
-        /* --- Header --- */
+        /* --- Header 優化 --- */
         header {
             background-color: var(--card-bg);
-            padding: 30px;
+            padding: 30px 20px;
             border-radius: 15px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.08);
             text-align: center;
@@ -51,26 +56,28 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 20px;
+            gap: 30px; /* Logo 之間的間距 */
             margin-bottom: 20px;
             flex-wrap: wrap;
         }
 
         .logo-img {
-            max-height: 75px;
+            height: 70px; /* 統一高度 */
             width: auto;
-            object-fit: contain;
+            object-fit: contain; /* 保持比例不變形 */
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); /* 輕微陰影增加立體感 */
         }
 
         h1 {
             color: var(--primary-color);
             margin: 10px 0;
             font-size: 1.8em;
+            letter-spacing: 1px;
         }
 
         .intro-text {
             color: var(--text-secondary);
-            font-size: 1.1em;
+            font-size: 1.05em;
             max-width: 800px;
             margin: 0 auto;
         }
@@ -79,7 +86,7 @@
         .video-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 30px;
+            gap: 25px;
         }
 
         .video-card {
@@ -87,15 +94,15 @@
             border-radius: 12px;
             overflow: hidden;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease;
-            border: 1px solid #eee;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
             display: flex;
             flex-direction: column;
         }
 
         .video-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
         }
 
         .video-wrapper {
@@ -118,16 +125,16 @@
             flex-direction: column;
         }
 
-        /* 標籤樣式 */
         .tag {
             display: inline-block;
-            padding: 4px 10px;
-            border-radius: 4px;
+            padding: 4px 12px;
+            border-radius: 20px; /* 圓角更柔和 */
             color: white;
-            font-size: 0.85em;
+            font-size: 0.8em;
             font-weight: bold;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             align-self: flex-start;
+            letter-spacing: 0.5px;
         }
         .tag-loan { background-color: var(--tag-loan); }
         .tag-tax { background-color: var(--tag-tax); }
@@ -135,20 +142,20 @@
         .tag-trend { background-color: var(--tag-trend); }
 
         .video-title {
-            font-size: 1.25em;
+            font-size: 1.2em;
             font-weight: bold;
             color: var(--primary-color);
             margin: 0 0 10px 0;
-            line-height: 1.4;
+            line-height: 1.45;
         }
 
         .video-desc {
             font-size: 0.95em;
             color: #666;
             margin: 0;
+            text-align: justify; /* 文字齊行 */
         }
 
-        /* --- Footer (一般資訊) --- */
         footer {
             text-align: center;
             margin-top: 50px;
@@ -159,68 +166,96 @@
             font-size: 0.9em;
         }
 
-        /* --- 懸浮按鈕區塊 (Sticky Bottom) --- */
+        /* --- 全新懸浮按鈕區塊 (Sticky Bottom) --- */
         .sticky-footer {
             position: fixed;
             bottom: 0;
             left: 0;
             width: 100%;
-            background-color: white; /*或是透明背景加陰影*/
             background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(5px);
-            padding: 15px;
-            box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+            backdrop-filter: blur(8px); /* 毛玻璃效果 */
+            padding: 12px 15px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
             display: flex;
             justify-content: center;
-            gap: 15px;
-            z-index: 999;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
             box-sizing: border-box;
+            border-top: 1px solid rgba(0,0,0,0.05);
         }
 
         .sticky-btn {
             flex: 1;
-            max-width: 300px;
-            padding: 12px;
+            padding: 10px 5px;
             border-radius: 50px;
             text-decoration: none;
             font-weight: bold;
-            font-size: 1em;
+            font-size: 0.95em;
             text-align: center;
-            transition: transform 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
+            white-space: nowrap; /* 防止文字換行 */
+            color: white;
         }
 
+        /* 按鈕樣式定義 */
         .btn-line {
-            background-color: #06c755;
-            color: white;
-            box-shadow: 0 4px 8px rgba(6, 199, 85, 0.3);
+            background-color: var(--btn-line);
+            box-shadow: 0 4px 10px rgba(6, 199, 85, 0.2);
+        }
+        
+        .btn-yt {
+            background-color: var(--btn-yt);
+            box-shadow: 0 4px 10px rgba(255, 0, 0, 0.25);
+            /* 呼吸動畫 */
+            animation: pulse 2s infinite;
         }
         
         .btn-review {
             background-color: #fff;
             color: #333;
-            border: 2px solid #f1c40f;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            border: 2px solid var(--btn-review);
         }
 
-        .sticky-btn:hover { transform: scale(1.05); }
+        .sticky-btn:active { transform: scale(0.95); }
 
+        /* 呼吸動畫關鍵影格 */
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 4px 10px rgba(255, 0, 0, 0.25); }
+            50% { transform: scale(1.03); box-shadow: 0 8px 15px rgba(255, 0, 0, 0.35); }
+            100% { transform: scale(1); box-shadow: 0 4px 10px rgba(255, 0, 0, 0.25); }
+        }
+
+        /* --- RWD 響應式調整 --- */
         @media (min-width: 768px) {
             .video-grid { grid-template-columns: 1fr 1fr; } 
+            .sticky-footer { padding: 15px 30px; gap: 20px; }
+            .sticky-btn { padding: 12px 20px; font-size: 1.1em; max-width: 250px; }
         }
+        
         @media (min-width: 1024px) {
             .video-grid { grid-template-columns: 1fr 1fr 1fr; }
         }
         
-        /* 手機版調整懸浮按鈕字體 */
+        /* 手機版極限調整：確保三個按鈕放得下 */
         @media (max-width: 480px) {
-            .sticky-btn {
-                font-size: 0.9em;
-                padding: 12px 5px;
+            body { padding-bottom: 90px; }
+            .sticky-footer { padding: 10px 8px; gap: 8px; }
+            .sticky-btn { 
+                font-size: 0.85em; 
+                padding: 10px 0; 
             }
+            /* 在極小螢幕隱藏部分輔助文字，改用圖示或簡寫 */
+            .btn-text-full { display: none; }
+            .btn-text-short { display: inline; }
+        }
+        
+        @media (min-width: 481px) {
+            .btn-text-short { display: none; }
+            .btn-text-full { display: inline; }
         }
     </style>
 </head>
@@ -230,8 +265,8 @@
     
     <header>
         <div class="logo-wrapper">
-            <img src="宏國地政封面.jpg" alt="宏國地政 Logo" class="logo-img">
-            <img src="易丞logo-01.jpg" alt="易丞地政 Logo" class="logo-img">
+            <img src="宏國地政封面.jpg" alt="宏國地政" class="logo-img">
+            <span style="font-size: 20px; color: #ccc;">✕</span> <img src="易丞logo-01.jpg" alt="易丞地政" class="logo-img">
         </div>
         <h1>🎥 房產知識影音庫</h1>
         <p class="intro-text">
@@ -341,12 +376,16 @@
 </div>
 
 <div class="sticky-footer">
+    <a href="https://www.youtube.com/@您的頻道ID?sub_confirmation=1" target="_blank" class="sticky-btn btn-yt">
+        ▶ <span class="btn-text-full">&nbsp;訂閱頻道看更多</span><span class="btn-text-short">訂閱頻道</span>
+    </a>
+
     <a href="https://line.me/ti/g2/aVklWxyLP1RtfstQsslGQOlP4KViuFI7PPucdQ?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" class="sticky-btn btn-line">
-        💬 加入VIP社群
+        💬 <span class="btn-text-full">&nbsp;加入VIP社群</span><span class="btn-text-short">VIP社群</span>
     </a>
     
     <a href="https://g.page/r/CcUysPsgjeseEAI/review" target="_blank" class="sticky-btn btn-review">
-        🌟 給予五星好評
+        🌟 <span class="btn-text-full">&nbsp;五星好評</span><span class="btn-text-short">給好評</span>
     </a>
 </div>
 
